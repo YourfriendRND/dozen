@@ -1,20 +1,22 @@
+import { View } from 'react-native';
+import { Provider as PaperProvider } from 'react-native-paper';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+
+import { theme } from './src/theme/theme';
+import { WelcomeScreen } from './src/screens';
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
+    <View style={{ flex: 1, backgroundColor: '#ECEFED' }}>
+      `<StatusBar
+        style="dark"
+        backgroundColor="#ECEFED"
+        translucent={false}
+      />
+
+      <PaperProvider theme={theme}>
+        <WelcomeScreen />
+      </PaperProvider>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
